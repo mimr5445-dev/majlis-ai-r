@@ -1,0 +1,26 @@
+# التبعيات والمخرجات
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# بيئة محلية
+.env
+.env.local
+.env*.local
+
+# نظام التشغيل والمحررات
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# نماذج كبيرة (تُحفظ خارج المستودع)
+*.glb
+*.gltf
+*.fbx
+public/samples/
