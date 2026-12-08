@@ -19,6 +19,7 @@ export interface ViewerProps {
   wireframe: boolean;
   autoRotate: boolean;
   onInteract: () => void;
+  onDraggingChange: (dragging: boolean) => void;
 }
 
 const IK_NAMES = new Set<IKHandle>(['hand_L', 'hand_R', 'foot_L', 'foot_R']);
@@ -88,8 +89,12 @@ function Rig(props: ViewerProps) {
         if (chain) solveTwoBoneIK(chain.root, chain.mid, chain.end, hit, chain.pole);
       }
     };
-    const onUp = () => setDragging(null);
+    const onUp = () => {
+      setDragging(null);
+      props.onDraggingChange(false);
+    };
 
+    props.onDraggingChange(true);
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerup', onUp);
     el.addEventListener('pointercancel', onUp);
@@ -111,6 +116,7 @@ function Rig(props: ViewerProps) {
     camera.getWorldDirection(camDir);
     planeRef.current.setFromNormalAndCoplanarPoint(camDir, wp);
     setDragging(name as IKHandle);
+    props.onDraggingChange(true);
     // إيقاف الحركة تلقائيًا أثناء التفاعل اليدوي حتى لا يتعارض المحرّك مع السحب
     props.onInteract();
   };
@@ -175,6 +181,7 @@ function Rig(props: ViewerProps) {
 }
 
 export default function Viewer(props: ViewerProps) {
+  const [dragging, setDragging] = useState(false);
   return (
     <Canvas
       shadows
@@ -201,6 +208,7 @@ export default function Viewer(props: ViewerProps) {
 
       <OrbitControls
         target={[0, 1, 0]}
+        enabled={!dragging}
         autoRotate={props.autoRotate}
         autoRotateSpeed={1.2}
         enableDamping

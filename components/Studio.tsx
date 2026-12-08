@@ -181,6 +181,7 @@ export default function Studio() {
   const [status, setStatus] = useState('جاهز');
   const [modelName, setModelName] = useState('الشخصية الافتراضية');
   const [vertexCount, setVertexCount] = useState(0);
+  const [dragging, setDragging] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   // بناء الشخصية الافتراضية عند الإقلاع
@@ -440,6 +441,7 @@ export default function Studio() {
               wireframe={wireframe}
               autoRotate={autoRotate}
               onInteract={stopAnimation}
+              onDraggingChange={setDragging}
             />
           ) : (
             <div className="flex h-full items-center justify-center text-slate-400">
